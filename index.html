@@ -19,7 +19,16 @@
             --border: #E8E4D9;
             --shadow: rgba(44, 54, 57, 0.08);
             --shadow-hover: rgba(44, 54, 57, 0.15);
-            --success: #6B8E6B;
+            --time: #E8F5E9;
+            --time-text: #2E7D32;
+            --place: #E3F2FD;
+            --place-text: #1565C0;
+            --person: #FFF3E0;
+            --person-text: #E65100;
+            --object: #F3E5F5;
+            --object-text: #7B1FA2;
+            --event: #FFF8E1;
+            --event-text: #F57F17;
         }
 
         * {
@@ -36,7 +45,6 @@
             overflow-x: hidden;
         }
 
-        /* 背景粒子画布 */
         #seedCanvas {
             position: fixed;
             top: 0;
@@ -50,22 +58,21 @@
         .container {
             position: relative;
             z-index: 1;
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 36px 20px 60px;
         }
 
-        /* Header */
         header {
             text-align: center;
-            margin-bottom: 48px;
+            margin-bottom: 32px;
             animation: fadeInDown 0.8s ease;
         }
 
         .logo {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 16px;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 14px;
             background: linear-gradient(135deg, var(--primary), var(--accent));
             border-radius: 50%;
             display: flex;
@@ -76,107 +83,174 @@
         }
 
         .logo svg {
-            width: 36px;
-            height: 36px;
+            width: 32px;
+            height: 32px;
             fill: white;
         }
 
         h1 {
             font-family: 'Noto Serif SC', serif;
-            font-size: 2.2rem;
+            font-size: 2rem;
             font-weight: 700;
-            color: var(--text);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             letter-spacing: 2px;
         }
 
         .subtitle {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--text-light);
             font-weight: 300;
             letter-spacing: 1px;
         }
 
-        /* 主生成区 */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: var(--card-bg);
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(74, 124, 89, 0.25);
+        }
+
         .generator {
             background: var(--card-bg);
             border-radius: 24px;
-            padding: 40px;
+            padding: 32px;
             box-shadow: 0 4px 24px var(--shadow);
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             animation: fadeInUp 0.8s ease 0.2s both;
             border: 1px solid var(--border);
         }
 
         .seed-display {
-            min-height: 200px;
+            min-height: 180px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-bottom: 32px;
-            position: relative;
+            margin-bottom: 28px;
         }
 
-        .seed-display.empty .seed-content {
-            opacity: 0.5;
-            filter: grayscale(0.6);
+        .seed-display.empty .seed-hint {
+            opacity: 0.6;
         }
 
-        .seed-content {
-            width: 100%;
-            transition: all 0.4s ease;
-        }
-
-        .seed-quote {
+        .seed-hint {
             font-family: 'Noto Serif SC', serif;
-            font-size: 1.35rem;
-            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text-light);
             text-align: center;
-            color: var(--text);
-            margin-bottom: 24px;
-            padding: 0 8px;
-            min-height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            line-height: 1.8;
         }
 
-        .seed-tags {
+        .seed-cards {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 14px;
             justify-content: center;
-            margin-bottom: 20px;
+            width: 100%;
         }
 
-        .tag {
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            background: var(--bg);
-            color: var(--text-light);
+        .seed-card {
+            flex: 1 1 160px;
+            max-width: 220px;
+            min-width: 140px;
+            border-radius: 18px;
+            padding: 22px 16px;
+            text-align: center;
             border: 1px solid var(--border);
-            transition: all 0.3s ease;
+            transition: all 0.35s ease;
+            animation: seedGrow 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+            position: relative;
+            overflow: hidden;
         }
 
-        .tag.scene { background: #E8F5E9; color: #2E7D32; border-color: #C8E6C9; }
-        .tag.character { background: #FFF3E0; color: #E65100; border-color: #FFE0B2; }
-        .tag.prop { background: #E3F2FD; color: #1565C0; border-color: #BBDEFB; }
-        .tag.theme { background: #F3E5F5; color: #7B1FA2; border-color: #E1BEE7; }
+        .seed-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            opacity: 0.7;
+        }
 
-        .seed-actions {
+        .seed-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px var(--shadow-hover);
+        }
+
+        .seed-card .category {
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .seed-card .word {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .seed-card.time { background: var(--time); }
+        .seed-card.time::before { background: var(--time-text); }
+        .seed-card.time .category { color: var(--time-text); }
+
+        .seed-card.place { background: var(--place); }
+        .seed-card.place::before { background: var(--place-text); }
+        .seed-card.place .category { color: var(--place-text); }
+
+        .seed-card.person { background: var(--person); }
+        .seed-card.person::before { background: var(--person-text); }
+        .seed-card.person .category { color: var(--person-text); }
+
+        .seed-card.object { background: var(--object); }
+        .seed-card.object::before { background: var(--object-text); }
+        .seed-card.object .category { color: var(--object-text); }
+
+        .seed-card.event { background: var(--event); }
+        .seed-card.event::before { background: var(--event-text); }
+        .seed-card.event .category { color: var(--event-text); }
+
+        .btn-group {
             display: flex;
             gap: 12px;
             justify-content: center;
+            flex-wrap: wrap;
         }
 
         .btn {
-            padding: 14px 32px;
+            padding: 13px 28px;
             border-radius: 50px;
             border: none;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -213,93 +287,196 @@
             color: var(--accent);
         }
 
-        .btn-favorite.active {
+        .btn-secondary.active {
             color: #E74C3C;
             border-color: #F5B7B1;
             background: #FDEDEC;
         }
 
-        /* 灵感卡片列表 */
-        .section-title {
-            font-family: 'Noto Serif SC', serif;
-            font-size: 1.2rem;
-            font-weight: 600;
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
             margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text);
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 12px var(--shadow);
+            animation: fadeInUp 0.8s ease 0.3s both;
         }
 
-        .section-title .icon {
-            width: 28px;
-            height: 28px;
-            background: var(--bg);
-            border-radius: 8px;
+        .guide-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
+            gap: 8px;
+        }
+
+        .guide-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guide-list li {
+            padding: 12px 14px;
+            background: var(--bg);
+            border-radius: 12px;
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .starter-text {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text);
+            padding: 16px;
+            background: linear-gradient(135deg, #F9F7F0, #FFFFFF);
+            border-radius: 12px;
+            border: 1px dashed var(--border);
+        }
+
+        .write-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 12px var(--shadow);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .write-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .write-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .word-count {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 220px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text);
+            background: linear-gradient(transparent 29px, #E8E4D9 30px);
+            background-size: 100% 30px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .history-section {
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-fav {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-fav:hover {
+            background: var(--bg);
+            color: var(--primary);
         }
 
         .card-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
         }
 
         .idea-card {
             background: var(--card-bg);
             border-radius: 16px;
-            padding: 24px;
+            padding: 18px;
             border: 1px solid var(--border);
-            box-shadow: 0 2px 12px var(--shadow);
+            box-shadow: 0 2px 10px var(--shadow);
             transition: all 0.3s ease;
-            animation: fadeInUp 0.5s ease both;
             position: relative;
         }
 
         .idea-card:hover {
-            box-shadow: 0 4px 20px var(--shadow-hover);
+            box-shadow: 0 4px 16px var(--shadow-hover);
             transform: translateY(-2px);
         }
 
-        .idea-card .card-text {
-            font-family: 'Noto Serif SC', serif;
-            font-size: 1.05rem;
-            line-height: 1.7;
-            margin-bottom: 14px;
-            color: var(--text);
-        }
-
-        .idea-card .card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .idea-card .card-tags {
+        .idea-card .card-words {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 10px;
         }
 
-        .idea-card .mini-tag {
+        .mini-tag {
             font-size: 0.75rem;
-            padding: 3px 10px;
+            padding: 4px 10px;
             border-radius: 12px;
-            background: var(--bg);
-            color: var(--text-light);
+            font-weight: 500;
         }
+
+        .mini-tag.time { background: var(--time); color: var(--time-text); }
+        .mini-tag.place { background: var(--place); color: var(--place-text); }
+        .mini-tag.person { background: var(--person); color: var(--person-text); }
+        .mini-tag.object { background: var(--object); color: var(--object-text); }
+        .mini-tag.event { background: var(--event); color: var(--event-text); }
 
         .idea-card .card-actions {
             display: flex;
             gap: 8px;
+            justify-content: flex-end;
         }
 
         .icon-btn {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             border: none;
             background: var(--bg);
@@ -309,7 +486,7 @@
             align-items: center;
             justify-content: center;
             transition: all 0.2s ease;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .icon-btn:hover {
@@ -324,53 +501,14 @@
 
         .empty-state {
             text-align: center;
-            padding: 48px 20px;
+            padding: 40px 20px;
             color: var(--text-light);
             font-size: 0.9rem;
         }
 
-        .empty-state svg {
-            width: 64px;
-            height: 64px;
-            margin-bottom: 16px;
-            opacity: 0.3;
-        }
-
-        /* 标签页 */
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            background: var(--card-bg);
-            padding: 6px;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            width: fit-content;
-        }
-
-        .tab {
-            padding: 8px 20px;
-            border-radius: 12px;
-            border: none;
-            background: transparent;
-            color: var(--text-light);
-            font-family: inherit;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .tab.active {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 2px 8px rgba(74, 124, 89, 0.25);
-        }
-
-        /* Toast */
         .toast {
             position: fixed;
-            bottom: 32px;
+            bottom: 28px;
             left: 50%;
             transform: translateX(-50%) translateY(100px);
             background: var(--text);
@@ -390,7 +528,14 @@
             opacity: 1;
         }
 
-        /* Animations */
+        footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
         @keyframes fadeInDown {
             from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -407,28 +552,17 @@
         }
 
         @keyframes seedGrow {
-            0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+            0% { opacity: 0; transform: scale(0.85) translateY(10px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        .growing {
-            animation: seedGrow 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        /* Responsive */
         @media (max-width: 600px) {
-            h1 { font-size: 1.7rem; }
-            .generator { padding: 28px 20px; }
-            .seed-quote { font-size: 1.15rem; }
-            .btn { padding: 12px 24px; font-size: 0.9rem; }
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px 0 20px;
-            color: var(--text-light);
-            font-size: 0.8rem;
-            opacity: 0.7;
+            h1 { font-size: 1.6rem; }
+            .generator { padding: 24px 18px; }
+            .seed-card { flex: 1 1 120px; padding: 18px 12px; }
+            .seed-card .word { font-size: 1.2rem; }
+            .tab { padding: 7px 12px; font-size: 0.8rem; }
+            .btn { padding: 12px 22px; font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -444,55 +578,62 @@
                 </svg>
             </div>
             <h1>灵感种子</h1>
-            <p class="subtitle">播下一颗种子，收获一篇故事</p>
+            <p class="subtitle">播下一组词语，让想象发芽</p>
         </header>
 
+        <nav class="tabs">
+            <button class="tab active" data-category="all" onclick="switchCategory('all')">全部</button>
+            <button class="tab" data-category="time" onclick="switchCategory('time')">时间</button>
+            <button class="tab" data-category="place" onclick="switchCategory('place')">地点</button>
+            <button class="tab" data-category="person" onclick="switchCategory('person')">人物</button>
+            <button class="tab" data-category="object" onclick="switchCategory('object')">物品</button>
+            <button class="tab" data-category="event" onclick="switchCategory('event')">事件</button>
+        </nav>
+
         <main class="generator">
-            <div class="seed-display" id="seedDisplay">
-                <div class="seed-content" id="seedContent">
-                    <p class="seed-quote" id="seedQuote">点击下方按钮，播种你的第一个灵感...</p>
-                    <div class="seed-tags" id="seedTags"></div>
-                    <div class="seed-actions" id="seedActions" style="display:none;">
-                        <button class="btn btn-secondary btn-favorite" id="favBtn" onclick="toggleCurrentFav()">
-                            <span>♥</span> 收藏
-                        </button>
-                        <button class="btn btn-secondary" onclick="copyCurrent()">
-                            <span>📋</span> 复制
-                        </button>
-                    </div>
-                </div>
+            <div class="seed-display empty" id="seedDisplay">
+                <p class="seed-hint">点击「换一组」，随机撒下三颗灵感种子…</p>
             </div>
 
-            <div style="text-align: center;">
-                <button class="btn btn-primary" onclick="generateIdea()">
-                    <span>🌱</span> 播种灵感
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="generateSeeds()">
+                    <span>🌱</span> 换一组
+                </button>
+                <button class="btn btn-secondary" id="favBtn" onclick="toggleCurrentFav()">
+                    <span>♥</span> 收藏
                 </button>
             </div>
         </main>
 
-        <section>
-            <div class="tabs">
-                <button class="tab active" onclick="switchTab('history')" id="tab-history">📜 历史</button>
-                <button class="tab" onclick="switchTab('favorites')" id="tab-favorites">❤️ 收藏</button>
-            </div>
+        <section class="guide-section" id="guideSection" style="display:none;">
+            <div class="guide-title">💡 想一想</div>
+            <ul class="guide-list" id="guideList"></ul>
+        </section>
 
-            <div id="historySection">
-                <div class="section-title"><span class="icon">📜</span> 最近播种</div>
-                <div class="card-list" id="historyList">
-                    <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                        <p>还没有灵感种子，快去播种吧~</p>
-                    </div>
+        <section class="guide-section" id="starterSection" style="display:none;">
+            <div class="guide-title">✍️ 故事开头提示</div>
+            <p class="starter-text" id="starterText"></p>
+        </section>
+
+        <section class="write-section">
+            <div class="write-header">
+                <span class="write-title">📝 我的创作</span>
+                <span class="word-count" id="wordCount">0 字</span>
+            </div>
+            <textarea id="writeArea" placeholder="根据上面的词语，展开你的想象，写下一段故事吧…"></textarea>
+        </section>
+
+        <section class="history-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span>🌿</span>
+                    <span id="historyTitle">最近播种</span>
                 </div>
+                <button class="toggle-fav" onclick="toggleHistoryView()" id="historyToggle">查看收藏</button>
             </div>
-
-            <div id="favoritesSection" style="display:none;">
-                <div class="section-title"><span class="icon">❤️</span> 我的收藏</div>
-                <div class="card-list" id="favoritesList">
-                    <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        <p>收藏夹是空的，遇到喜欢的灵感就点❤️吧</p>
-                    </div>
+            <div class="card-list" id="historyList">
+                <div class="empty-state">
+                    <p>还没有灵感种子，快去播种吧~</p>
                 </div>
             </div>
         </section>
@@ -505,71 +646,89 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        // ===== 数据 =====
-        const scenes = [
-            "古老图书馆的禁书区", "未来城市的废弃地铁", "深海中的发光洞穴", "太空站的观景舱",
-            "雨夜的山间驿站", "被遗忘的游乐园", "镜子组成的迷宫", "漂浮在云端的书店",
-            "时间停止的钟楼", "沙漠中的水下餐厅", "颠倒的重力花园", "只会出现在梦中的街道",
-            "千年古树的中空树干", "极光下的冰屋", "永远黄昏的海边车站", "堆满信件的旧邮局"
-        ];
+        // ===== 词库 =====
+        const wordBank = {
+            time: [
+                "黄昏", "深夜", "清晨", "雨后", "冬天", "夏天", "未来", "古代",
+                "考试前", "放学路上", "生日那天", "过年", "黎明", "午夜", "初春",
+                "深秋", "世界末日那天", "一个普通的周一", "很久以前", "十年以后"
+            ],
+            place: [
+                "天空", "森林", "旧书店", "海边", "屋顶", "地下室", "梦境", "火车站",
+                "外婆家", "操场角落", "阁楼", "图书馆", "公园长椅", "废弃工厂",
+                "小巷深处", "云端", "海底", "沙漠", "山顶", "一座陌生城市"
+            ],
+            person: [
+                "蚂蚁", "老人", "流浪猫", "转学生", "机器人", "影子", "邮递员",
+                "小妹妹", "魔法师", "宇航员", "侦探", "失忆的少年", "会说话的鸟",
+                "孤独的守塔人", "时间旅行者", "从未见过雪的孩子", "最后一位画家"
+            ],
+            object: [
+                "风筝", "旧怀表", "玻璃瓶", "红雨伞", "镜子", "一封信", "种子",
+                "灯笼", "地图", "望远镜", "枯叶", "钥匙", "风筝线", "老照片",
+                "空椅子", "指南针", "羽毛笔", "音乐盒", "半块面包", "发光的石头"
+            ],
+            event: [
+                "搬家", "迷路", "等待", "发现", "告别", "重逢", "比赛", "下雨",
+                "停电", "生日", "丢失", "寻找", "跌倒", "起飞", "敲门",
+                "收到一封没有署名的信", "看见流星", "听见一个秘密", "种下一棵树"
+            ]
+        };
 
-        const characters = [
-            "失忆的邮差", "会说话的猫", "最后一位宇航员", "透明的行人",
-            "时间旅行者", "孤独的守塔人", "收集梦境的女孩", "从不长大的少年",
-            "能听见植物心声的老人", "寻找故乡的幽灵", "只会说真话的骗子", "拥有前世记忆的婴儿",
-            "替人保管遗憾的店主", "在画中行走的人", "等待一封永远不会到达的信的人", "丢失影子的旅人"
-        ];
-
-        const props = [
-            "一封没有署名的信", "停止走动却仍在计时的怀表", "会发光的玻璃球", "红色的旧雨伞",
-            "空白的古老地图", "能打开任何门的钥匙", "录着陌生人心跳声的磁带", "永远满墨的羽毛笔",
-            "装着未知种子的玻璃瓶", "映不出自己的镜子", "写满未发生事件的日历", "能听懂语言的旧收音机",
-            "不断生长的线团", "褪色的全家福", "只有半页的故事书", "永远不会融化的冰块"
-        ];
-
-        const themes = [
-            "重逢与告别", "遗忘与记忆", "选择与代价", "孤独与陪伴",
-            "真实与幻觉", "失去与找回", "等待与错过", "成长与失去",
-            "谎言与真相", "开始与结束", "拥有与放手", "寻找与归属",
-            "改变与坚守", "平凡与奇迹", "沉默与倾诉", "过去与未来"
-        ];
+        const categoryNames = {
+            time: "时间",
+            place: "地点",
+            person: "人物",
+            object: "物品",
+            event: "事件"
+        };
 
         // ===== 状态 =====
-        let currentIdea = null;
+        let currentCategory = 'all';
+        let currentSeeds = null;
         let history = JSON.parse(localStorage.getItem('seedHistory') || '[]');
         let favorites = JSON.parse(localStorage.getItem('seedFavorites') || '[]');
+        let showingFavorites = false;
 
-        // ===== 核心生成逻辑 =====
-        function generateIdea() {
-            const scene = pickRandom(scenes);
-            const character = pickRandom(characters);
-            const prop = pickRandom(props);
-            const theme = pickRandom(themes);
+        // ===== 生成 =====
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.category === cat);
+            });
+            generateSeeds();
+        }
 
-            const templates = [
-                `在<strong>${scene}</strong>，<strong>${character}</strong>手持<strong>${prop}</strong>，试图解开关于「${theme}」的谜题。`,
-                `当<strong>${character}</strong>踏入<strong>${scene}</strong>，<strong>${prop}</strong>突然发出微光——这里藏着「${theme}」的答案。`,
-                `「${theme}」的故事，始于<strong>${scene}</strong>里，<strong>${character}</strong>发现<strong>${prop}</strong>的那一刻。`,
-                `<strong>${prop}</strong>将<strong>${character}</strong>引向了<strong>${scene}</strong>，一段关于「${theme}」的旅程就此展开。`,
-                `没人知道为什么<strong>${character}</strong>会一直守着<strong>${scene}</strong>，直到<strong>${prop}</strong>出现，揭开了「${theme}」的真相。`
-            ];
-
-            const text = pickRandom(templates);
-            const id = Date.now().toString();
-
-            currentIdea = { id, text, scene, character, prop, theme, time: Date.now() };
-
-            // 保存到历史
-            history.unshift(currentIdea);
-            if (history.length > 50) history = history.slice(0, 50);
-            localStorage.setItem('seedHistory', JSON.stringify(history));
-
-            renderCurrent();
-            if (document.getElementById('tab-history').classList.contains('active')) {
-                renderHistory();
+        function generateSeeds() {
+            let categories;
+            if (currentCategory === 'all') {
+                categories = ['time', 'place', 'person'];
+            } else {
+                categories = [currentCategory, currentCategory, currentCategory];
             }
 
-            // 触发一次粒子爆发
+            const seeds = categories.map(cat => ({
+                category: cat,
+                word: pickRandom(wordBank[cat])
+            }));
+
+            // 避免三个词完全一样
+            if (currentCategory !== 'all') {
+                while (seeds[0].word === seeds[1].word) seeds[1].word = pickRandom(wordBank[currentCategory]);
+                while (seeds[2].word === seeds[0].word || seeds[2].word === seeds[1].word) {
+                    seeds[2].word = pickRandom(wordBank[currentCategory]);
+                }
+            }
+
+            const id = Date.now().toString();
+            currentSeeds = { id, seeds, time: Date.now() };
+
+            history.unshift(currentSeeds);
+            if (history.length > 50) history = history.slice(0, 50);
+            saveData();
+
+            renderCurrent();
+            renderHistory();
             burstParticles();
         }
 
@@ -580,115 +739,116 @@
         // ===== 渲染 =====
         function renderCurrent() {
             const display = document.getElementById('seedDisplay');
-            const quote = document.getElementById('seedQuote');
-            const tags = document.getElementById('seedTags');
-            const actions = document.getElementById('seedActions');
-
             display.classList.remove('empty');
-            quote.innerHTML = currentIdea.text;
-            quote.classList.remove('growing');
-            void quote.offsetWidth; // trigger reflow
-            quote.classList.add('growing');
 
-            tags.innerHTML = `
-                <span class="tag scene">📍 ${currentIdea.scene}</span>
-                <span class="tag character">👤 ${currentIdea.character}</span>
-                <span class="tag prop">🎁 ${currentIdea.prop}</span>
-                <span class="tag theme">💡 ${currentIdea.theme}</span>
+            display.innerHTML = `
+                <div class="seed-cards">
+                    ${currentSeeds.seeds.map((s, i) => `
+                        <div class="seed-card ${s.category}" style="animation-delay: ${i * 0.08}s">
+                            <div class="category">${categoryNames[s.category]}</div>
+                            <div class="word">${s.word}</div>
+                        </div>
+                    `).join('')}
+                </div>
             `;
 
-            actions.style.display = 'flex';
             updateFavBtnState();
+            renderGuides();
+            renderStarter();
+        }
+
+        function renderGuides() {
+            const section = document.getElementById('guideSection');
+            const list = document.getElementById('guideList');
+            if (!currentSeeds) return;
+
+            const words = currentSeeds.seeds.map(s => s.word);
+            const cats = currentSeeds.seeds.map(s => categoryNames[s.category]);
+
+            const questions = [
+                `当「${words[0]}」遇见「${words[1]}」，会发生什么意想不到的事？`,
+                `如果「${words[2]}」成为了故事的关键，它会改变谁的命运？`,
+                `把这三个词放进一个场景里，你最先看到的画面是什么？`
+            ];
+
+            list.innerHTML = questions.map(q => `<li>${q}</li>`).join('');
+            section.style.display = 'block';
+        }
+
+        function renderStarter() {
+            const section = document.getElementById('starterSection');
+            const text = document.getElementById('starterText');
+            if (!currentSeeds) return;
+
+            const [a, b, c] = currentSeeds.seeds;
+            const starters = [
+                `${a.word}，${b.word}，还有${c.word}。这三样东西原本毫无关系，直到那一天……`,
+                `那是一个关于${a.word}的故事，发生在${b.word}，而所有的一切都因为${c.word}改变了。`,
+                `没有人注意到${a.word}的异常，除了那个正站在${b.word}、手里握着${c.word}的人。`,
+                `如果把${a.word}、${b.word}和${c.word}写进同一个故事，第一句可以是——`
+            ];
+
+            text.textContent = pickRandom(starters);
+            section.style.display = 'block';
         }
 
         function renderHistory() {
             const list = document.getElementById('historyList');
-            if (history.length === 0) {
-                list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><p>还没有灵感种子，快去播种吧~</p></div>`;
+            const data = showingFavorites ? favorites : history;
+
+            document.getElementById('historyTitle').textContent = showingFavorites ? '我的收藏' : '最近播种';
+            document.getElementById('historyToggle').textContent = showingFavorites ? '查看历史' : '查看收藏';
+
+            if (data.length === 0) {
+                list.innerHTML = `<div class="empty-state"><p>${showingFavorites ? '收藏夹是空的，遇到喜欢的灵感就点❤️吧' : '还没有灵感种子，快去播种吧~'}</p></div>`;
                 return;
             }
-            list.innerHTML = history.map((item, idx) => createCardHTML(item, idx)).join('');
+
+            list.innerHTML = data.map((item, idx) => createCardHTML(item, idx)).join('');
         }
 
-        function renderFavorites() {
-            const list = document.getElementById('favoritesList');
-            if (favorites.length === 0) {
-                list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><p>收藏夹是空的，遇到喜欢的灵感就点❤️吧</p></div>`;
-                return;
-            }
-            list.innerHTML = favorites.map((item, idx) => createCardHTML(item, idx, true)).join('');
-        }
-
-        function createCardHTML(item, idx, isFavList = false) {
+        function createCardHTML(item, idx) {
             const isFav = favorites.some(f => f.id === item.id);
             return `
                 <div class="idea-card" style="animation-delay: ${idx * 0.05}s">
-                    <div class="card-text">${item.text}</div>
-                    <div class="card-meta">
-                        <div class="card-tags">
-                            <span class="mini-tag">📍 ${item.scene}</span>
-                            <span class="mini-tag">👤 ${item.character}</span>
-                            <span class="mini-tag">🎁 ${item.prop}</span>
-                            <span class="mini-tag">💡 ${item.theme}</span>
-                        </div>
-                        <div class="card-actions">
-                            <button class="icon-btn fav ${isFav ? 'active' : ''}" onclick="toggleFav('${item.id}')">${isFav ? '❤️' : '🤍'}</button>
-                            <button class="icon-btn" onclick="copyText('${escapeQuote(item.text)}')">📋</button>
-                        </div>
+                    <div class="card-words">
+                        ${item.seeds.map(s => `<span class="mini-tag ${s.category}">${categoryNames[s.category]} · ${s.word}</span>`).join('')}
+                    </div>
+                    <div class="card-actions">
+                        <button class="icon-btn" onclick="loadSeeds('${item.id}')" title="加载">↺</button>
+                        <button class="icon-btn fav ${isFav ? 'active' : ''}" onclick="toggleFav('${item.id}')" title="收藏">${isFav ? '❤️' : '🤍'}</button>
+                        <button class="icon-btn" onclick="copySeeds('${item.id}')" title="复制">📋</button>
                     </div>
                 </div>
             `;
         }
 
-        function escapeQuote(text) {
-            return text.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
         // ===== 交互 =====
-        function switchTab(tab) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.getElementById('tab-' + tab).classList.add('active');
-
-            if (tab === 'history') {
-                document.getElementById('historySection').style.display = 'block';
-                document.getElementById('favoritesSection').style.display = 'none';
-                renderHistory();
-            } else {
-                document.getElementById('historySection').style.display = 'none';
-                document.getElementById('favoritesSection').style.display = 'block';
-                renderFavorites();
-            }
-        }
-
         function toggleCurrentFav() {
-            if (!currentIdea) return;
-            toggleFav(currentIdea.id, true);
+            if (!currentSeeds) return;
+            toggleFav(currentSeeds.id);
         }
 
-        function toggleFav(id, fromCurrent = false) {
+        function toggleFav(id) {
             const idx = favorites.findIndex(f => f.id === id);
             if (idx >= 0) {
                 favorites.splice(idx, 1);
                 showToast('已取消收藏');
             } else {
-                const item = history.find(h => h.id === id) || currentIdea;
+                const item = history.find(h => h.id === id) || currentSeeds;
                 if (item) {
                     favorites.unshift(item);
                     showToast('已收藏到灵感夹');
                 }
             }
-            localStorage.setItem('seedFavorites', JSON.stringify(favorites));
-
-            if (fromCurrent) updateFavBtnState();
-
-            const activeTab = document.querySelector('.tab.active').id;
-            if (activeTab === 'tab-history') renderHistory();
-            else renderFavorites();
+            saveData();
+            updateFavBtnState();
+            renderHistory();
         }
 
         function updateFavBtnState() {
             const btn = document.getElementById('favBtn');
-            const isFav = currentIdea && favorites.some(f => f.id === currentIdea.id);
+            const isFav = currentSeeds && favorites.some(f => f.id === currentSeeds.id);
             if (isFav) {
                 btn.classList.add('active');
                 btn.innerHTML = '<span>❤️</span> 已收藏';
@@ -698,13 +858,30 @@
             }
         }
 
-        function copyCurrent() {
-            if (!currentIdea) return;
-            copyText(currentIdea.text.replace(/<[^>]+>/g, ''));
+        function toggleHistoryView() {
+            showingFavorites = !showingFavorites;
+            renderHistory();
         }
 
-        function copyText(text) {
+        function loadSeeds(id) {
+            const item = history.find(h => h.id === id) || favorites.find(f => f.id === id);
+            if (!item) return;
+            currentSeeds = item;
+            renderCurrent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('已加载这组灵感');
+        }
+
+        function copySeeds(id) {
+            const item = history.find(h => h.id === id) || favorites.find(f => f.id === id);
+            if (!item) return;
+            const text = item.seeds.map(s => `${categoryNames[s.category]}：${s.word}`).join('，');
             navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板'));
+        }
+
+        function saveData() {
+            localStorage.setItem('seedHistory', JSON.stringify(history));
+            localStorage.setItem('seedFavorites', JSON.stringify(favorites));
         }
 
         function showToast(msg) {
@@ -714,7 +891,12 @@
             setTimeout(() => toast.classList.remove('show'), 2200);
         }
 
-        // ===== 背景粒子动画 =====
+        document.getElementById('writeArea').addEventListener('input', function() {
+            const len = this.value.length;
+            document.getElementById('wordCount').textContent = len + ' 字';
+        });
+
+        // ===== 背景粒子 =====
         const canvas = document.getElementById('seedCanvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -731,10 +913,10 @@
             constructor(x, y, burst = false) {
                 this.x = x || Math.random() * w;
                 this.y = y || Math.random() * h;
-                this.size = Math.random() * 3 + 1;
-                this.speedX = (Math.random() - 0.5) * (burst ? 4 : 0.8);
-                this.speedY = (Math.random() - 0.5) * (burst ? 4 : 0.8);
-                this.opacity = Math.random() * 0.5 + 0.2;
+                this.size = Math.random() * 2.5 + 1;
+                this.speedX = (Math.random() - 0.5) * (burst ? 4 : 0.6);
+                this.speedY = (Math.random() - 0.5) * (burst ? 4 : 0.6);
+                this.opacity = Math.random() * 0.4 + 0.2;
                 this.rotation = Math.random() * Math.PI * 2;
                 this.rotSpeed = (Math.random() - 0.5) * 0.02;
                 this.life = burst ? 1.0 : Infinity;
@@ -747,10 +929,8 @@
                 this.rotation += this.rotSpeed;
                 if (this.life !== Infinity) {
                     this.life -= this.decay;
-                    this.opacity *= this.life > 0 ? 1 : 0;
+                    if (this.life <= 0) this.opacity = 0;
                 }
-
-                // wrap around for ambient particles
                 if (this.life === Infinity) {
                     if (this.x < 0) this.x = w;
                     if (this.x > w) this.x = 0;
@@ -766,8 +946,7 @@
                 ctx.rotate(this.rotation);
                 ctx.fillStyle = `rgba(74, 124, 89, ${this.opacity})`;
                 ctx.beginPath();
-                // 画一个小种子形状
-                ctx.ellipse(0, 0, this.size, this.size * 1.6, 0, 0, Math.PI * 2);
+                ctx.ellipse(0, 0, this.size, this.size * 1.5, 0, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
             }
@@ -775,7 +954,7 @@
 
         function initParticles() {
             particles = [];
-            for (let i = 0; i < 30; i++) {
+            for (let i = 0; i < 28; i++) {
                 particles.push(new Particle());
             }
         }
@@ -783,7 +962,7 @@
         function burstParticles() {
             const cx = w / 2;
             const cy = h / 2;
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 18; i++) {
                 particles.push(new Particle(cx, cy, true));
             }
         }
@@ -802,10 +981,6 @@
         animate();
 
         // ===== 初始化 =====
-        if (history.length > 0) {
-            currentIdea = history[0];
-            renderCurrent();
-        }
         renderHistory();
     </script>
 </body>
